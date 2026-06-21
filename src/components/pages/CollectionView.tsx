@@ -58,7 +58,7 @@ export default function CollectionView({ onProductSelect }: CollectionViewProps)
           <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-12">
             <div className="col-span-1">
               <CurtainWipe
-                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1200"
+                src="/images/collection/flowing-white-drape.png"
                 alt="White flowing model drape"
                 aspectRatio="aspect-[3/4]"
                 className="mb-8"
@@ -79,7 +79,7 @@ export default function CollectionView({ onProductSelect }: CollectionViewProps)
       {/* MID REVEAL SEC 1 (Full screen curtain wipe section image divider!) */}
       <section className="editorial-section my-24 md:my-32">
         <CurtainWipe
-          src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&q=80&w=1600"
+          src="/images/collection/fog-separator.png"
           alt="Fog sliding landscape separator"
           aspectRatio="aspect-[21/9]"
           className="w-full h-[50vh]"
@@ -99,7 +99,7 @@ export default function CollectionView({ onProductSelect }: CollectionViewProps)
 
             <div className="col-span-1">
               <CurtainWipe
-                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1200"
+                src="/images/collection/woven-fabrics.png"
                 alt="Woven fabrics and natural knits"
                 aspectRatio="aspect-[3/4]"
                 className="mb-8"

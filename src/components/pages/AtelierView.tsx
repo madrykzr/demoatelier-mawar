@@ -59,7 +59,7 @@ export default function AtelierView() {
           <div className="lg:col-span-6 space-y-8">
             <div className="relative max-w-md mx-auto">
               <CurtainWipe
-                src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=1200"
+                src="/images/atelier/founder.png"
                 alt="Portrait of founder Mawar binti Ismail"
                 aspectRatio="aspect-[3/4]"
               />

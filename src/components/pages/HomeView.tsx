@@ -3,259 +3,485 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Product } from '../../types';
-import CurtainWipe from '../CurtainWipe';
-import ProductCard from '../ProductCard';
 import { products } from '../../data';
+import { 
+  Star, 
+  Sparkles, 
+  Compass, 
+  Check, 
+  HelpCircle, 
+  ArrowRight, 
+  ShieldCheck, 
+  RefreshCw, 
+  Heart,
+  ChevronRight,
+  Smile
+} from 'lucide-react';
 
 interface HomeViewProps {
-  onProductSelect: (p: Product) => void;
-  onNavigate: (route: 'collection' | 'lookbook' | 'atelier' | 'contact') => void;
+  onProductSelect: (product: Product) => void;
+  onOpenQuiz: () => void;
+  onAddToCart: (product: Product) => void;
 }
 
-export default function HomeView({ onProductSelect, onNavigate }: HomeViewProps) {
-  // Pull a subset for featured items
-  const featuredProducts = products.slice(0, 3);
-  const secondaryProducts = products.slice(3, 7);
+export default function HomeView({ onProductSelect, onOpenQuiz, onAddToCart }: HomeViewProps) {
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  
+  // Filtering algorithm
+  const filteredProducts = selectedCategory === 'All' 
+    ? products 
+    : products.filter(p => {
+        if (selectedCategory === 'Tudung') return p.category === 'Tudung';
+        if (selectedCategory === 'Baju Kurung') return p.category === 'Baju Kurung';
+        if (selectedCategory === 'Kebaya') return p.category === 'Kebaya';
+        if (selectedCategory === 'Sets') return p.category === 'Baju Kurung' || p.category === 'Kebaya' || p.category === 'Sets';
+        if (selectedCategory === 'Raya Collection') return p.category === 'Raya Collection' || p.id.includes('raya') || p.id.includes('saroja');
+        return true;
+      });
+
+  // Scroll smoothly to catalog
+  const scrollToCatalog = () => {
+    const el = document.getElementById('our-pieces');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
-    <div className="space-y-24 md:space-y-40 pb-20">
-      {/* SECTION I: HERO - Editorial Asymmetric layout with Parallax Offset */}
-      <section className="editorial-section relative min-h-screen flex flex-col justify-center pt-24 md:pt-32 px-6 md:px-16 lg:px-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+    <div className="bg-[#FAF8F5] text-[#1E1C1A] pb-24 font-sans selection:bg-[#D9A8A0] selection:text-white">
+      
+      {/* SECTION 1 — HERO & BENTO COLLAGE */}
+      <section className="relative min-h-screen pt-28 md:pt-36 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto flex flex-col justify-center">
+        
+        {/* Trust badge pill */}
+        <motion.div 
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-flex self-start items-center space-x-2 bg-white/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#D9A8A0]/30 shadow-xs mb-8"
+        >
+          <div className="flex text-[#D9A8A0]">
+            {[...Array(5)].map((_, i) => (
+              <Star key={i} className="w-3.5 h-3.5 fill-[#D9A8A0]" />
+            ))}
+          </div>
+          <span className="font-mono text-[10px] tracking-widest uppercase font-medium text-[#1E1C1A]">
+            4.8 Average Rating · 600+ Reviews
+          </span>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
-          {/* Left Block: Tracked displaying headers and brand bio */}
-          <div className="lg:col-span-5 flex flex-col justify-between h-full pt-4 md:pt-16 z-20">
-            <div className="space-y-6">
-              <motion.span 
-                initial={{ opacity: 0, letterSpacing: '0.1em' }}
-                animate={{ opacity: 1, letterSpacing: '0.2em' }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                className="font-mono text-[9px] tracking-[0.25em] text-primary uppercase block"
-              >
-                Atelier Mawar — Modern Malaysian Couture
-              </motion.span>
-              
-              <motion.h1 
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="text-serif-display text-5xl md:text-7xl lg:text-8xl tracking-[-0.04em] text-dark font-light"
-              >
-                Morning fog <br />
-                <span className="italic text-primary">in Cameron</span> <br />
-                Highlands.
-              </motion.h1>
+          {/* Left Column: Copywriting & Offer Panel */}
+          <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-32">
+            <div className="space-y-4">
+              <span className="font-mono text-[10px] tracking-[0.25em] text-[#D9A8A0] uppercase block font-semibold">
+                Koleksi Mawar SS26
+              </span>
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.05] text-[#1E1C1A] font-light">
+                Timeless Modesty, <br />
+                <span className="italic text-[#D9A8A0]">Modern Grace.</span>
+              </h1>
             </div>
 
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.4 }}
-              className="mt-12 md:mt-24 space-y-4 max-w-sm"
-            >
-              <p className="font-sans text-[13px] md:text-[14px] font-light text-neutral-500 leading-relaxed">
-                SS26 represents a quiet, meditative return to soil and vapor. Deeply rooted in the landscapes of Malaysia, our garments emerge like silhouettes shaped by mountain dew.
+            {/* Trust bullet points */}
+            <div className="space-y-4 pt-2">
+              <div className="flex items-start space-x-3.5">
+                <div className="p-1 rounded-full bg-white border border-neutral-100 mt-0.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D9A8A0]" />
+                </div>
+                <div>
+                  <h4 className="font-sans text-[13px] font-medium text-[#1E1C1A]">Premium Breathable Fabrics</h4>
+                  <p className="font-sans text-xs font-light text-neutral-500">Fine silk organza, washed linen & lightweight matte chiffon drapes</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3.5">
+                <div className="p-1 rounded-full bg-white border border-neutral-100 mt-0.5">
+                  <Compass className="w-3.5 h-3.5 text-[#D9A8A0]" />
+                </div>
+                <div>
+                  <h4 className="font-sans text-[13px] font-medium text-[#1E1C1A]">Free Shipping Across Malaysia</h4>
+                  <p className="font-sans text-xs font-light text-neutral-500">Complimentary safe delivery to West & East Malaysia</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3.5">
+                <div className="p-1 rounded-full bg-white border border-neutral-100 mt-0.5">
+                  <Heart className="w-3.5 h-3.5 text-[#D9A8A0]" />
+                </div>
+                <div>
+                  <h4 className="font-sans text-[13px] font-medium text-[#1E1C1A]">New Drops Every Raya & Season</h4>
+                  <p className="font-sans text-xs font-light text-neutral-500">Small artisanal capsules made in boutique limited runs</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Price Offer & Main Shop Action */}
+            <div className="pt-4 border-t border-neutral-200/50 space-y-4">
+              <p className="font-sans text-[14px] text-[#1E1C1A] font-light italic">
+                From <span className="font-mono font-semibold text-[#D9A8A0] not-italic">RM89.00/piece</span> — New Arrivals Weekly
               </p>
-              <div className="pt-2">
+              <div className="flex flex-col sm:flex-row gap-4">
                 <button
-                  onClick={() => onNavigate('collection')}
-                  className="font-mono text-[10px] tracking-[0.2em] uppercase border-b border-primary text-primary pb-1 hover:text-dark hover:border-dark transition-all duration-300 pointer-events-auto"
+                  onClick={scrollToCatalog}
+                  className="font-mono text-xs tracking-widest uppercase bg-[#1E1C1A] text-white hover:bg-[#D9A8A0] py-4 px-8 rounded-full transition-all duration-300 shadow-xs hover:shadow-md hover:scale-[1.02] cursor-pointer text-center"
                 >
-                  Explore SS26 Collection
+                  Shop Collection
+                </button>
+                <button
+                  onClick={onOpenQuiz}
+                  className="font-mono text-xs tracking-widest uppercase bg-white text-[#1E1C1A] border border-[#1E1C1A]/20 hover:bg-[#1E1C1A] hover:text-white py-4 px-8 rounded-full transition-all duration-300 text-center cursor-pointer"
+                >
+                  Find My Style
+                </button>
+              </div>
+            </div>
+
+            {/* Floating Style Quiz Suggestion Card */}
+            <div 
+              onClick={onOpenQuiz}
+              className="group bg-white/70 backdrop-blur-md p-4 rounded-[20px] border border-[#D9A8A0]/10 hover:border-[#D9A8A0]/30 shadow-xs hover:shadow-md transition-all duration-300 flex items-center justify-between cursor-pointer"
+            >
+              <div className="flex items-center space-x-4">
+                <div className="w-10 h-10 rounded-full bg-[#D9A8A0]/10 flex items-center justify-center text-[#D9A8A0]">
+                  <Smile className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="font-sans text-[12px] font-semibold text-[#1E1C1A]">Not Sure What Suits You?</p>
+                  <p className="font-serif text-xs text-neutral-500 italic">Take our 1-Minute tailoring style quiz →</p>
+                </div>
+              </div>
+              <div className="w-8 h-8 rounded-full bg-[#1E1C1A] text-white flex items-center justify-center group-hover:bg-[#D9A8A0] transition-colors duration-300">
+                <ArrowRight className="w-3.5 h-3.5" />
+              </div>
+            </div>
+
+          </div>
+
+          {/* Right Column: High-Fashion Asymmetric Bento-Grid */}
+          <div className="lg:col-span-7 grid grid-cols-12 gap-4 md:gap-6">
+            
+            {/* 1. Large Model Wearing Baju Kurung Set (Span 12/7) */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.98 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1 }}
+              className="col-span-12 md:col-span-7 h-[380px] bg-neutral-100 rounded-[20px] overflow-hidden relative shadow-xs hover:shadow-md transition-shadow duration-500 group cursor-pointer"
+              onClick={scrollToCatalog}
+            >
+              <img 
+                src="/images/home/baju-kurung-model.png" 
+                alt="Ratna Baju Kurung set model posing" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000 ease-out"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-5 pt-12">
+                <p className="font-mono text-[9px] text-[#D9A8A0] uppercase tracking-widest">Atelier Series</p>
+                <h3 className="font-serif text-xl text-white">Modern Baju Kurung Set</h3>
+              </div>
+            </motion.div>
+
+            {/* 2. Folded Tudung flat lay soft colors (Span 6/5) */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.98 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.1 }}
+              className="col-span-6 md:col-span-5 h-[220px] bg-neutral-100 rounded-[20px] overflow-hidden relative shadow-xs hover:shadow-md transition-shadow duration-500 group cursor-pointer"
+              onClick={scrollToCatalog}
+            >
+              <img 
+                src="/images/home/folded-tudung.png" 
+                alt="Folded tudungs in soft pastel color palette" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000 ease-out"
+              />
+              <div className="absolute inset-0 bg-[#D9A8A0]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            </motion.div>
+
+            {/* 3. Close up fabric/pleating detail shawl (Span 6/5) */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.98 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.2 }}
+              className="col-span-6 md:col-span-5 h-[280px] bg-neutral-100 rounded-[20px] overflow-hidden relative -mt-0 md:-mt-[140px] shadow-xs hover:shadow-md transition-shadow duration-500 group cursor-pointer"
+              onClick={scrollToCatalog}
+            >
+              <img 
+                src="/images/home/tudung-pleat-detail.png" 
+                alt="Tudung fabric pleat rendering detail" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000 ease-out"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-4">
+                <span className="font-mono text-[8px] text-white tracking-widest uppercase">Micropress Pleating</span>
+              </div>
+            </motion.div>
+
+            {/* 4. Texture fabric close up drapes (Span 6/3) */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.98 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.3 }}
+              className="col-span-6 md:col-span-3 h-[180px] bg-neutral-100 rounded-[20px] overflow-hidden relative shadow-xs hover:shadow-md transition-shadow duration-500 group"
+            >
+              <img 
+                src="/images/home/silk-fibers.png" 
+                alt="Woven silk fibers close-up" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+
+            {/* 5. Kebaya detail embroidery shot macro (Span 6/4) */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.98 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.4 }}
+              className="col-span-12 md:col-span-4 h-[180px] bg-neutral-100 rounded-[20px] overflow-hidden relative shadow-xs hover:shadow-md transition-shadow duration-500 group cursor-pointer"
+              onClick={scrollToCatalog}
+            >
+              <img 
+                src="/images/home/embroidery-detail.png" 
+                alt="Arisanal embroidery detail kebaya set" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000 ease-out"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                <span className="font-mono text-[8px] text-white tracking-widest uppercase">Kebaya Embroidery</span>
+              </div>
+            </motion.div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* SECTION 2 — "OUR PIECES" PRODUCT SHOWCASE */}
+      <section id="our-pieces" className="my-32 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto scroll-mt-24">
+        
+        {/* Title elements */}
+        <div className="text-center space-y-3 mb-16 select-none">
+          <span className="font-mono text-[10px] tracking-[0.3em] text-[#D9A8A0] uppercase block font-bold">
+            OUR PIECES
+          </span>
+          <h2 className="font-serif text-3xl md:text-5xl text-[#1E1C1A] tracking-tight font-light col-span-3">
+            Crafted For Every Moment
+          </h2>
+          <div className="w-12 h-[1px] bg-[#D9A8A0] mx-auto" />
+        </div>
+
+        {/* Dynamic Category Filtering Nav Links */}
+        <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-12 max-w-2xl mx-auto">
+          {['All', 'Tudung', 'Baju Kurung', 'Kebaya', 'Sets', 'Raya Collection'].map((category) => {
+            const isActive = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                className={`px-5 py-2.5 text-[10px] font-mono tracking-widest uppercase rounded-full border transition-all duration-300 cursor-pointer ${
+                  isActive 
+                    ? 'bg-[#1E1C1A] text-white border-[#1E1C1A] shadow-xs' 
+                    : 'bg-white text-neutral-500 border-neutral-200/60 hover:text-[#1E1C1A] hover:border-neutral-400'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 3-Column Card Grid with staggered entrance */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16">
+          {filteredProducts.map((product, idx) => (
+            <motion.div
+              key={product.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.8, delay: (idx % 3) * 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="relative"
+            >
+              <div onClick={() => onProductSelect(product)} className="cursor-pointer group">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100 rounded-[20px] mb-4 shadow-2xs group-hover:shadow-md transition-shadow duration-500">
+                  
+                  {/* Front image */}
+                  <img 
+                    src={product.frontImage} 
+                    alt={product.name} 
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-1000 ease-out"
+                  />
+                  
+                  {/* Hover alt image overlap */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-out">
+                    <img 
+                      src={product.altImage} 
+                      alt={product.name} 
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover scale-[1.03]"
+                    />
+                  </div>
+
+                  <div className="absolute top-4 left-4 bg-white/80 backdrop-blur-xs px-2.5 py-1 rounded-full border border-neutral-100">
+                    <span className="font-mono text-[8px] text-[#1E1C1A] tracking-widest uppercase">
+                      {product.category || 'Atelier'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex justify-between items-baseline mb-1">
+                  <h3 className="font-serif text-lg md:text-xl text-[#1E1C1A] font-normal tracking-tight group-hover:text-[#D9A8A0] transition-colors duration-300">
+                    {product.name}
+                  </h3>
+                  <span className="font-mono text-[13px] text-[#1E1C1A] font-semibold">
+                    {product.price}
+                  </span>
+                </div>
+                <p className="font-sans text-xs text-neutral-400 font-light line-clamp-1 mb-4 leading-normal">
+                  {product.description}
+                </p>
+              </div>
+
+              {/* OUTLINED PILL BUTTON below */}
+              <div className="mt-2 text-center">
+                <button
+                  onClick={() => onAddToCart(product)}
+                  className="font-mono text-[9px] tracking-[0.25em] uppercase w-full bg-white text-[#1E1C1A] hover:bg-[#1E1C1A] hover:text-white border border-[#1E1C1A] hover:border-[#1E1C1A] py-3 px-5 rounded-full transition-all duration-300 cursor-pointer shadow-2xs hover:shadow-xs hover:scale-[1.01]"
+                >
+                  Shop Now
                 </button>
               </div>
             </motion.div>
-          </div>
+          ))}
+        </div>
 
-          {/* Right Block: Asymmetric Image Canvas with Parallax Effect */}
-          <div className="lg:col-span-7 relative flex justify-end">
-            <div className="w-full max-w-xl md:max-w-2xl relative">
-              <CurtainWipe
-                src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=1200"
-                alt="Modern luxury Malaysian couture drape"
-                aspectRatio="aspect-[4/5] lg:aspect-[3/4]"
-              />
-              
-              {/* Overlapping Floating Caption block */}
-              <div className="absolute -bottom-8 left-0 md:left-8 bg-white p-6 max-w-xs border border-neutral-50 shadow-xs z-20">
-                <p className="font-mono text-[9px] text-neutral-400 uppercase tracking-widest mb-1">
-                  PLATEAU ARCHIVES
-                </p>
-                <p className="font-sans text-[10px] font-light text-neutral-600 leading-normal italic">
-                  "The silence of tea fields at dawn, carefully translated into weightless mulberry silk."
-                </p>
+        {filteredProducts.length === 0 && (
+          <div className="text-center py-24 select-none">
+            <span className="font-mono text-xs text-neutral-400 tracking-widest block uppercase">
+              Aucune pièce disponible
+            </span>
+            <p className="font-serif text-lg italic text-[#1E1C1A] mt-2">No custom drapes match this category currently yet.</p>
+          </div>
+        )}
+
+      </section>
+
+      {/* SECTION 3 — LIFESTYLE / VALUE PROP SPLIT */}
+      <section className="bg-white/60 py-24 md:py-32 px-6 md:px-12 lg:px-16 border-y border-neutral-200/40">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          
+          {/* Left Column: Values & Highlights */}
+          <div className="space-y-10">
+            <div className="space-y-4">
+              <span className="font-mono text-[9px] tracking-[0.3em] text-[#D9A8A0] uppercase block font-bold">
+                Boutique Philosophy
+              </span>
+              <h2 className="font-serif text-4xl md:text-5xl text-[#1E1C1A] tracking-tight font-light leading-[1.12]">
+                Style Made Just <br />
+                <span className="italic font-normal text-[#D9A8A0]">for You.</span>
+              </h2>
+            </div>
+
+            <p className="font-sans text-[13px] md:text-[14px] font-light text-neutral-500 leading-relaxed max-w-lg">
+              We design elegant modest couture that respects regional tropical humidity. With each piece meticulously designed, cut, and sewn under natural shade in our Kuala Lumpur boutique, our fits are second to none.
+            </p>
+
+            {/* 3 Bullet points with nice icons */}
+            <div className="space-y-4">
+              <div className="flex items-start space-x-3">
+                <div className="mt-1 p-1 bg-[#FAF8F5] rounded-full border border-neutral-200/50">
+                  <Check className="w-4 h-4 text-[#D9A8A0]" />
+                </div>
+                <div>
+                  <h4 className="font-sans text-[13px] font-semibold text-[#1E1C1A]">Personal Styling Consultations</h4>
+                  <p className="font-sans text-xs text-neutral-400 font-light">Complimentary digital sizing match over WhatsApp or in-person private fits</p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-3">
+                <div className="mt-1 p-1 bg-[#FAF8F5] rounded-full border border-neutral-200/50">
+                  <Check className="w-4 h-4 text-[#D9A8A0]" />
+                </div>
+                <div>
+                  <h4 className="font-sans text-[13px] font-semibold text-[#1E1C1A]">Soft, Breathable, Tropical-Friendly Fabrics</h4>
+                  <p className="font-sans text-xs text-neutral-400 font-light">Constructed explicitly to circulate breeze and handle heat in Borneo and Semenanjung</p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-3">
+                <div className="mt-1 p-1 bg-[#FAF8F5] rounded-full border border-neutral-200/50">
+                  <Check className="w-4 h-4 text-[#D9A8A0]" />
+                </div>
+                <div>
+                  <h4 className="font-sans text-[13px] font-semibold text-[#1E1C1A]">Easy Size Exchange Within 14 Days</h4>
+                  <p className="font-sans text-xs text-neutral-400 font-light">Hassle-free return collection to match your measurements flawlessly</p>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* SECTION II: THE ESSAY (Break Out Quote layout) */}
-      <section className="editorial-section px-6 md:px-16 lg:px-24 relative">
-        <div className="max-w-4xl mx-auto text-center space-y-12">
-          <span className="font-mono text-[9px] tracking-[0.25em] text-neutral-400 uppercase block">
-            THE ESSAY
-          </span>
-          <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl tracking-tight text-dark font-light italic leading-snug">
-            "There is a heavy silence that gathers in the deep tea gardens of Bukit Damansara at sunrise. We wanted to cut that absolute silence directly into modern, unstructured garments."
-          </h2>
-          <div className="w-12 h-[1px] bg-primary mx-auto" />
-          <p className="font-sans text-[12px] md:text-[14px] font-light text-neutral-400 max-w-md mx-auto leading-relaxed">
-            Quiet luxury is not just an aesthetic—it is a temporal pace. Handcrafted under natural sunlight over several weeks, we restrict our rolls to provide genuine artisanal scale.
-          </p>
-        </div>
-      </section>
-
-      {/* SECTION III: FEATURED GRID (Staggered offsets) */}
-      <section className="editorial-section px-6 md:px-16 lg:px-24">
-        <div className="flex flex-col space-y-12 select-none">
-          <div className="flex justify-between items-end border-b border-neutral-100 pb-4">
-            <div>
-              <span className="font-mono text-[9px] tracking-[0.25em] text-neutral-400 uppercase block">
-                SELECTED PIECES
-              </span>
-              <h3 className="font-serif text-2xl md:text-4xl text-dark tracking-tight font-light">
-                Our Signature Silhouettes
-              </h3>
-            </div>
-            <button
-              onClick={() => onNavigate('collection')}
-              className="font-mono text-[9px] tracking-[0.2em] uppercase text-primary border-b border-transparent hover:border-primary pb-0.5 transition-all duration-300"
-            >
-              View All SS26
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 pt-6">
-            {featuredProducts.map((product, idx) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, delay: idx * 0.15, ease: [0.22, 1, 0.36, 1] }}
-                // First card aligned normal, second slightly offset down, third normal again for asymmetric rhythm
-                className={idx === 1 ? 'md:translate-y-8' : ''}
-              >
-                <ProductCard product={product} onClick={onProductSelect} />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION IV: INTERACTIVE BANNER COUTURE SPLIT */}
-      <section className="editorial-section relative overflow-hidden bg-neutral-50 px-6 py-20 md:py-32 md:px-16 lg:px-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
-          {/* Text panel */}
-          <div className="space-y-8 max-w-md">
-            <span className="font-mono text-[9px] tracking-[0.25em] text-primary uppercase block">
-              COUTURE LABS
-            </span>
-            <h2 className="font-serif text-4xl md:text-5xl tracking-tight text-dark font-light leading-tight">
-              Quietly cut,<br />
-              <span className="italic">carefully matched.</span>
-            </h2>
-            <p className="font-sans text-[13px] font-light text-neutral-500 leading-relaxed">
-              Every detail, from the bias-cut Habotai silk bindings down to the button loops of our Kebaya jackets, are tailored to flow gently against wind. The fabrics breathe in high moisture, drying to soft rustic textures.
-            </p>
-            <div className="pt-2">
+            {/* Buttons Row */}
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <button
-                onClick={() => onNavigate('atelier')}
-                className="font-mono text-[10px] tracking-[0.22em] uppercase border-b border-primary text-primary pb-1 hover:text-dark hover:border-dark transition-colors duration-300"
+                onClick={scrollToCatalog}
+                className="font-mono text-xs tracking-widest uppercase bg-[#1E1C1A] text-white hover:bg-[#D9A8A0] py-4 px-8 rounded-full transition-all duration-300 text-center cursor-pointer shadow-xs"
               >
-                Read Mawar’s Story
+                Shop Now
+              </button>
+              <button
+                onClick={onOpenQuiz}
+                className="font-mono text-xs tracking-widest uppercase bg-transparent text-[#1E1C1A] border border-[#1E1C1A] hover:bg-[#1E1C1A] hover:text-white py-4 px-8 rounded-full transition-all duration-300 text-center cursor-pointer"
+              >
+                  Take the Style Quiz
               </button>
             </div>
+
           </div>
 
-          {/* Staggered double image panel */}
-          <div className="grid grid-cols-12 gap-4 relative">
-            <div className="col-span-8 z-10">
-              <CurtainWipe
-                src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=800"
-                alt="Linen weave modeling"
-                aspectRatio="aspect-[3/4]"
-              />
-            </div>
-            <div className="col-span-6 col-start-7 -mt-20 z-20 shadow-xl border-4 border-white">
-              <CurtainWipe
-                src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=800"
-                alt="Finely stitched detail close-up"
-                aspectRatio="aspect-[4/5]"
-                delay={0.2}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION V: NEW ARRIVALS GRID */}
-      <section className="editorial-section px-6 md:px-16 lg:px-24">
-        <div className="flex flex-col space-y-12">
-          <div className="text-center md:text-left">
-            <span className="font-mono text-[9px] tracking-[0.25em] text-neutral-400 uppercase block">
-              CATALÓGUE
-            </span>
-            <h3 className="font-serif text-2xl md:text-4xl text-dark tracking-tight font-light mt-1">
-              The Cameron Collection
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-            {secondaryProducts.map((product, idx) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <ProductCard product={product} onClick={onProductSelect} />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION VI: LOOKBOOK TEASER */}
-      <section className="editorial-section min-h-[70vh] relative flex items-center justify-center px-6">
-        {/* Full screen background representation with absolute card cover */}
-        <div className="absolute inset-0 z-0">
-          <div className="relative w-full h-full">
-            <img
-              src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&q=80&w=1600"
-              alt="Cameron Highlands pine moss landscape"
-              className="w-full h-full object-cover opacity-15 grayscale-[50%]"
-              referrerPolicy="no-referrer"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent" />
-          </div>
-        </div>
-
-        <div className="relative z-10 text-center max-w-xl mx-auto space-y-8 bg-white/40 backdrop-blur-md p-8 md:p-12 border border-white/50">
-          <span className="font-mono text-[9px] tracking-[0.3em] text-primary uppercase block">
-            VISUAL PORTRAIT
-          </span>
-          <h2 className="font-serif text-3xl md:text-5xl text-dark tracking-tight font-light leading-tight">
-            The SS26 Lookbook <br />
-            <span className="italic font-normal">Morning Solitude</span>
-          </h2>
-          <p className="font-sans text-[12px] md:text-[13px] font-light text-neutral-500 leading-relaxed">
-            Scroll our interactive landscape log, showcasing moments of solitude in the high peaks of Cameron. Flowing drapes, fog and mist.
-          </p>
-          <div className="pt-2">
-            <button
-              onClick={() => onNavigate('lookbook')}
-              className="font-mono text-[10px] tracking-[0.25em] uppercase bg-primary text-white hover:bg-dark py-3 px-8 transition-colors duration-500"
+          {/* Right Column: Full-Height Lifestyle Photo */}
+          <div className="relative">
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.2 }}
+              className="relative aspect-[3/4] w-full rounded-[24px] overflow-hidden shadow-lg"
             >
-              Enter Lookbook Log
-            </button>
+              <img 
+                src="/images/home/bridal-kebaya.png" 
+                alt="Atelier Mawar bridal kebaya posing drapes" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-[1500ms]"
+              />
+              <div className="absolute inset-0 bg-[#D9A8A0]/10 mix-blend-overlay" />
+            </motion.div>
+
+            {/* Floating Trust Badge Overlay */}
+            <div className="absolute -bottom-6 -left-6 bg-white p-5 rounded-[20px] shadow-md border border-neutral-100 max-w-xs hidden sm:block">
+              <p className="font-mono text-[9px] text-[#D9A8A0] tracking-widest uppercase mb-1 font-bold">LIFELONG MEMBERSHIP</p>
+              <p className="font-serif text-[12px] italic text-[#1E1C1A] leading-normal font-light">
+                "Finding elegance that fits our cultural values perfectly without sacrificing comfort in the Malaysian sun."
+              </p>
+              <p className="font-mono text-[8px] text-neutral-400 uppercase tracking-widest mt-2">— Farah H., Selangor</p>
+            </div>
           </div>
+
+        </div>
+
+        {/* Small disclaimer microcopy */}
+        <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-neutral-200/40">
+          <p className="font-mono text-[8px] text-neutral-400 tracking-wider text-center">
+            *Based on customer survey of 200+ Atelier Mawar members on fit satisfaction and repeat purchases.
+          </p>
         </div>
       </section>
+
     </div>
   );
 }

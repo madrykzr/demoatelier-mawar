@@ -66,19 +66,26 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
       <motion.div
         animate={{ y: isHovered ? -4 : 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="flex flex-col space-y-1"
+        className="flex flex-col space-y-2 mt-1"
       >
         <div className="flex justify-between items-baseline">
-          <h3 className="font-serif text-lg md:text-xl text-dark tracking-tight font-normal leading-tight group-hover:text-primary transition-colors duration-500">
+          <h3 className="font-serif text-[17px] md:text-[19px] text-[#1E1C1A] tracking-tight font-normal leading-tight group-hover:text-[#D9A8A0] transition-colors duration-500">
             {product.name}
           </h3>
-          <span className="font-mono text-[11px] text-neutral-500 tracking-wider">
+          <span className="font-mono text-xs text-[#1E1C1A] font-semibold tracking-wider">
             {product.price}
           </span>
         </div>
-        <p className="font-sans text-[12px] font-light text-neutral-500 line-clamp-1 group-hover:text-neutral-700 transition-colors duration-500">
+        <p className="font-sans text-[11px] font-light text-neutral-500 line-clamp-1 group-hover:text-neutral-700 transition-colors duration-500 mb-2">
           {product.description}
         </p>
+        
+        {/* Outlined Pill Shop Now Button */}
+        <div className="pt-1">
+          <span className="inline-flex items-center justify-center w-full py-2.5 px-4 text-[10px] font-mono tracking-widest uppercase border border-[#1E1C1A] rounded-full text-[#1E1C1A] group-hover:bg-[#1E1C1A] group-hover:text-white transition-all duration-500 ease-out shadow-xs group-hover:shadow-sm">
+            Shop Now
+          </span>
+        </div>
       </motion.div>
     </div>
   );

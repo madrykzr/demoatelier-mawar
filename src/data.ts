@@ -7,152 +7,156 @@ import { Product, LookbookItem } from './types';
 
 export const products: Product[] = [
   {
-    id: 'kebaya-asap',
-    name: 'Kebaya Asap',
-    price: 'RM 1,650',
-    description: 'A classic silhouette reimagined in sheer mist organza, referencing the swirling morning fog.',
-    frontImage: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800',
-    altImage: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&q=80&w=800',
+    id: 'bawal-aura',
+    name: 'Aura Premium Bawal Chiffon',
+    price: 'RM 89.00',
+    category: 'Tudung',
+    description: 'Delicately soft, lightweight luxury chiffon bawal featuring high drape retention, subtle satin pearl hems, and absolute breathability. Designed for comfort in humid tropical climates.',
+    frontImage: '/images/products/tudung-press-front.png',
+    altImage: '/images/products/tudung-press-alt.png',
     details: [
-      'Raw edge finishes with delicate lace inserts',
-      '100% fine silk-organza drape',
-      'Concealed mother-of-pearl buttons',
-      'Dry clean only'
+      '100% Premium Matte Chiffon Silk',
+      'Laser-cut finish with signature neat hand-stitched pearl borders',
+      'Extremely lightweight, breathable and cool',
+      'Measures 45" x 45" (Perfect Bidang 45 template)',
+      'Hand wash recommended'
     ],
-    slug: 'ss26-asap'
+    slug: 'bawal-chiffon-aura'
   },
   {
-    id: 'cardigan-hujan',
-    name: 'Linen Cardigan Hujan',
-    price: 'RM 720',
-    description: 'An open-knit tailored cardigan, crafted from premium uncooked linen, representing highland rain showers.',
-    frontImage: 'https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?auto=format&fit=crop&q=80&w=800',
-    altImage: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&q=80&w=800',
+    id: 'kurung-ratna',
+    name: 'Ratna Baju Kurung Moden Set',
+    price: 'RM 249.00',
+    category: 'Baju Kurung',
+    description: 'A modern tailored baju kurung with signature tulip sleeves and structured pleating. Crafted in cool premium cotton-linen blend perfect for the summer warmth of West & East Malaysia.',
+    frontImage: '/images/products/ratna-kebaya-front.png',
+    altImage: '/images/products/ratna-kebaya-alt.png',
     details: [
-      'Waffle knit structure in heavy-gauge linen',
-      'Flared cuffs with drop shoulder seams',
-      'Unrefined organic fiber variations',
-      'Handcrafted under natural sunlight'
+      'Soft Linen-Cotton fabric weave with high moisture-wicking properties',
+      'Modern, loose silhouette with hidden back zip',
+      'Tulip flared sleeves with custom embroidery lace lines',
+      'Asymmetric side-pleat sarung skirt with elastic waistband'
     ],
-    slug: 'ss26-hujan'
+    slug: 'kurung-moden-ratna'
   },
   {
-    id: 'sarong-subuh',
-    name: 'Silk Sarong Subuh',
-    price: 'RM 950',
-    description: 'Hand-dyed heavy silk wrap skirt, echoing the transition from pitch blue to morning blush.',
-    frontImage: 'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&q=80&w=800',
-    altImage: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=800',
+    id: 'kebaya-melati',
+    name: 'Melati Modern Kebaya Set',
+    price: 'RM 289.00',
+    category: 'Kebaya',
+    description: 'Exquisite classic kebaya with artisanal lace details along the split collar and cuffs, paired with a matching heavy washed silk wrap sarung. Crafted in limited numbers.',
+    frontImage: '/images/products/nona-kurung-front.png',
+    altImage: '/images/products/nona-kurung-alt.png',
     details: [
-      'Double-lined washed Habotai silk',
-      'Asymmetric self-tie side drape',
-      'Hand-dyed using organic local botanical extracts',
-      'Made in limited rolls'
+      'Premium wild silk organza front fabric',
+      'Intricate cotton-lace cutwork collar and scalloped bottom hem',
+      'Concealed double-breasted mother of pearl pin closures',
+      'Double-lined Habotai silk wrap skirt with side tie drape'
     ],
-    slug: 'ss26-subuh'
+    slug: 'kebaya-modern-melati'
   },
   {
-    id: 'embun-shawl',
-    name: 'Sari Embun Shawl',
-    price: 'RM 480',
-    description: 'An ultralight gossamer cashmere shawl, woven so thinly it mirrors dew drops on tea leaves.',
-    frontImage: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800',
-    altImage: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=800',
+    id: 'satin-pleat',
+    name: 'Mawar Micropress Pleated Shawl',
+    price: 'RM 99.00',
+    category: 'Tudung',
+    description: 'Luxurious heavy satin silk with permanent micropress accordion pleats that cascade elegantly and retain body shape gracefully without ever needing an iron.',
+    frontImage: '/images/products/classic-abaya-front.png',
+    altImage: '/images/products/classic-abaya-alt.png',
     details: [
-      '70% Cashmere, 30% Mulberry Silk',
-      'Feathery eyelash-fringed trims',
-      'Dyed with natural logwood bark',
-      'Width: 140cm, Length: 200cm'
+      '100% Matte Satin Pleated Chiffon',
+      'Micropress pleated - 100% permanent accordion shape',
+      'Anti-slip texture, no pins required for basic drapes',
+      'Width: 70cm, Length: 180cm (expanded)',
+      'Delicate hand wash only'
     ],
-    slug: 'ss26-embun'
+    slug: 'satin-pleated-shawl'
   },
   {
-    id: 'kebarung-kabut',
-    name: 'Couture Kebarung Kabut',
-    price: 'RM 1,800',
-    description: 'Our signature over-knee structural robe, designed with wide lapels and architectural pleats.',
-    frontImage: 'https://images.unsplash.com/photo-1509319117193-57bab727e09d?auto=format&fit=crop&q=80&w=800',
-    altImage: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800',
+    id: 'kebarung-saroja',
+    name: 'Saroja Silk Kebarung Set',
+    price: 'RM 320.00',
+    category: 'Raya Collection',
+    description: 'Part of our Koleksi Raya - Set Sedondon. A graceful relaxed-fit hybrid kebarung in a raw silk blend, detailed with delicate lace panels and a concealed front placket.',
+    frontImage: '/images/products/dewi-kebaya-front.png',
+    altImage: '/images/products/dewi-kebaya-alt.png',
     details: [
-      'Unstructured modern silhouette with split vents',
-      'Concealed double-breasted closure',
-      'Blended raw ramie and natural wild silk',
-      'Individually tailored in Bukit Damansara'
+      'Mid-weight premium raw silk-ramie blend',
+      'Relaxed over-knee flare top with modern mandarin neckline',
+      'Chantilly lace lining along the front split and sleeve edges',
+      'High-waisted, floor-grazing wrap skirt (sarung) with double-facing overlap'
     ],
-    slug: 'ss26-kabut'
+    slug: 'raya-saroja-kebarung'
   },
   {
-    id: 'pleated-dress',
-    name: 'Cameron Pleated Dress',
-    price: 'RM 1,450',
-    description: 'A structural column gown featuring hand-pressed accordion pleats that cascade down like tea plantation terraces.',
-    frontImage: 'https://images.unsplash.com/photo-1490254092279-aa60c556e1f6?auto=format&fit=crop&q=80&w=800',
-    altImage: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800',
+    id: 'kurung-kempas',
+    name: 'Kempas Sand-Washed Cotton Kurung',
+    price: 'RM 199.00',
+    category: 'Baju Kurung',
+    description: 'Elegantly minimal, boxy cut top paired with a column-pleat skirt, crafted in soft-washed cotton-wool blend and shaded with organic local botanical extracts.',
+    frontImage: '/images/products/organza-shawl-front.png',
+    altImage: '/images/products/organza-shawl-alt.png',
     details: [
-      'Permanently pleated matte silk jersey',
-      'High cowl neckline with draped open-back detailing',
-      'Hidden floor-clean blind hems',
-      'Wrinkle-free material'
+      'Dense but highly breathable cotton weave',
+      'Relaxed crewneck with a thin keyhole closure back',
+      'Box-pleated skirt detail that flows naturally on movement',
+      'Handmade batch dyeing - minor tone variations are natural signature characteristics'
     ],
-    slug: 'ss26-pleated'
+    slug: 'baju-kurung-kempas'
   },
   {
-    id: 'petal-slip',
-    name: 'Mawar Petal Silk Slip',
-    price: 'RM 1,100',
-    description: 'Bias-cut absolute luxury slip skirt, celebrating the petal-soft touch of dew-drenched flora.',
-    frontImage: 'https://images.unsplash.com/photo-1518612186858-3f43b6ef6e6c?auto=format&fit=crop&q=80&w=800',
-    altImage: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=800',
+    id: 'tudung-organza',
+    name: 'Sari Embun Organza Shawl',
+    price: 'RM 129.00',
+    category: 'Tudung',
+    description: 'Woven with featherlight sheer organza silk that mirrors dew drops on morning hibiscus petals. Features a delicate natural luster that handles sunlight beautifully.',
+    frontImage: '/images/products/amanah-shawl-front.png',
+    altImage: '/images/products/amanah-shawl-alt.png',
     details: [
-      'Double-ply washed sand crepe silk',
-      'Curved waist tailoring with side zip',
-      'Natural blush pigmentation matching our primary archive',
-      'Lined in soft pure Habotai'
+      '80% Fine Silk Organza, 20% Cotton blend',
+      'Double silk face stitching',
+      'Intricate micro hemline finishing',
+      'Generous 2m length for luxurious custom style drapes'
     ],
-    slug: 'ss26-petal'
+    slug: 'raya-organza-shawl'
   },
   {
-    id: 'taylor-pant',
-    name: 'Bukit Damansara Trouser',
-    price: 'RM 820',
-    description: 'High-waisted, single-pleat wide trouser with a soft, weighted break at the shoe.',
-    frontImage: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=800',
-    altImage: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800',
+    id: 'kebaya-anggerik',
+    name: 'Anggerik Scalloped Kebaya Set',
+    price: 'RM 299.00',
+    category: 'Kebaya',
+    description: 'A masterpiece of classic tailoring. Features a highly refined scalloped lace neckline with elaborate floral embroidery, representing the beautiful wild orchids of the Banjaran Titiwangsa.',
+    frontImage: '/images/products/kenanga-kaftan-front.png',
+    altImage: '/images/products/kenanga-kaftan-alt.png',
     details: [
-      'Mid-weight linen wool tailoring blend',
-      'Internal cotton waistband construction',
-      'Rear double-piped pockets with horn button closures',
-      'Relaxed full-width leg'
+      'Hand-loomed cotton mesh body layer',
+      'Intricate cotton lace trims on all open hem paths',
+      'Comfortable under-layer camisole included',
+      'Premium classic overlap batik-print sarung skirt'
     ],
-    slug: 'ss26-trouser'
+    slug: 'kebaya-anggerik-scalloped'
   }
 ];
 
 export const lookbookItems: LookbookItem[] = [
   {
     id: '01',
-    image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=1200',
-    quote: "To wear Atelier Mawar is to experience wind moving under raw silk.",
-    caption: "The flow of linen and unspun thread, floating like the heavy mist of Cameron Highlands heights.",
+    image: '/images/lookbook/lookbook-01.png',
+    quote: "Modesty is not about hiding, but revealing the quietest grace.",
+    caption: "The elegant drape of premium silk organza moving with the wind.",
     parallaxOffset: -0.05
   },
   {
     id: '02',
-    image: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&q=80&w=1200',
-    caption: "Quiet valleys covered in fog, the origin and silence that inspired our color palette and pleats.",
+    image: '/images/lookbook/lookbook-02.png',
+    caption: "Delicate pleat details reflecting soft dawn light over the hills.",
     parallaxOffset: 0.08
   },
   {
     id: '03',
-    image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1200',
-    quote: "Mawar binti Ismail strips modern drape to its humblest weightless state.",
-    caption: "Constructed of light wool-ramie blends that rest softly on the skin.",
+    image: '/images/lookbook/lookbook-03.png',
+    quote: "Each piece is slowly crafted, respecting our local heritage and summer humidity.",
+    caption: "Woven under the shade of Malaysian palms, focusing on breathable textiles.",
     parallaxOffset: -0.02
-  },
-  {
-    id: '04',
-    image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=1200',
-    caption: "Detailing the raw hems and unseen, fine seams within the pleats of our kebaya range.",
-    parallaxOffset: 0.10
   }
 ];

@@ -17,6 +17,7 @@ export interface Product {
   detailImages?: string[];
   details: string[];
   slug: string;
+  category?: string;
 }
 
 export interface LookbookItem {
